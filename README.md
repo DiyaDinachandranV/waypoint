@@ -1,4 +1,4 @@
-# Waypoint
+# Waypoint_travel_cofriend
 
 Waypoint is an offline-first travel bucket-list app. Save places you want to visit, then get a reminder when you’re nearby—even without internet, as long as the place is saved on your device and location services are enabled.
 
