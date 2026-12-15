@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>Waypoint — Offline-First Travel Bucket List</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge" id="network-badge">Offline-First PWA • Ready</span>
+      <h1>Waypoint</h1>
+      <p class="subtitle">
+        Save places you discover online, then get a reminder when you’re nearby—even with zero internet connection.
+      </p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn primary">Open Bucket List</a>
+        <a href="https://github.com/DiyaDinachandranV/waypoint" target="_blank" class="btn secondary">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="demo">
+    <section class="grid">
+      <!-- Add Place Form -->
+      <div class="card">
+        <h2>Save a Waypoint</h2>
+        <p class="hint">Stored locally on your device. Works in Airplane Mode.</p>
+        <form id="place-form">
+          <label>
+            Place Name *
+            <input type="text" id="name" placeholder="e.g., Varkala Cliff" required />
+          </label>
+          <div class="row">
+            <label>
+              Latitude
+              <input type="number" step="any" id="lat" placeholder="8.7379" />
+            </label>
+            <label>
+              Longitude
+              <input type="number" step="any" id="lng" placeholder="76.7163" />
+            </label>
+          </div>
+          <button type="button" id="use-current-loc" class="btn small">Use My Current Location</button>
+          <label>
+            Notes
+            <input type="text" id="notes" placeholder="Sunset viewpoint from reel" />
+          </label>
+          <label>
+            Source URL
+            <input type="url" id="sourceUrl" placeholder="https://..." />
+          </label>
+          <button type="submit" class="btn primary full">Add to Bucket List</button>
+        </form>
+      </div>
+
+      <!-- Proximity Radar -->
+      <div class="card">
+        <h2>Nearby Radar</h2>
+        <p class="hint">Compare your GPS coordinates against saved places offline.</p>
+        <div class="control-group">
+          <label for="radius">Reminder Radius: <strong id="radius-val">500 m</strong></label>
+          <input type="range" id="radius" min="100" max="5000" step="100" value="500" />
+        </div>
+        <button id="check-proximity" class="btn primary full">Check Proximity Now</button>
+        <div id="status-box" class="status-box">Location check idle.</div>
+
+        <hr />
+        <p class="hint" style="margin-bottom:0.6rem;">Backup & Portability</p>
+        <div class="data-actions" style="flex-wrap:wrap;">
+          <button id="export-json" class="btn secondary small">Export JSON</button>
+          <label class="btn secondary small" style="cursor:pointer; display:inline-block;">
+            Import JSON
+            <input type="file" id="import-json" accept=".json,application/json" hidden />
+          </label>
+          <button id="clear-all" class="btn danger small">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Places List -->
+    <section class="card list-section">
+      <div class="list-header">
+        <h2>Saved Places (<span id="count">0</span>)</h2>
+      </div>
+      <div id="places-list" class="places-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Waypoint MVP • Built with Kotlin + Jetpack Compose (Android) & Offline PWA</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
